@@ -1,0 +1,26 @@
+[
+  {
+    "equipment_number": "DEMO-HX-101",
+    "area_ft2": 240.0,
+    "service": "Training loop trim cooler",
+    "note": "Fictional demonstration value"
+  },
+  {
+    "equipment_number": "DEMO-HX-202",
+    "area_ft2": 195.0,
+    "service": "Training loop heat recovery",
+    "note": "Fictional demonstration value"
+  },
+  {
+    "equipment_number": "DEMO-HX-303",
+    "area_ft2": 310.0,
+    "service": "Training loop utility cooler",
+    "note": "Fictional demonstration value"
+  },
+  {
+    "equipment_number": "DEMO-HX-505",
+    "area_ft2": 280.0,
+    "service": "Training loop water-to-water cooler",
+    "note": "Fictional demonstration value"
+  }
+]

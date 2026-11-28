@@ -1,0 +1,284 @@
+{
+  "version": 1,
+  "generated_from": {
+    "description": "Fictional LENZ training exchangers. All names, mappings, and design inputs are for demonstration."
+  },
+  "defaults": {},
+  "equipment": [
+    {
+      "id": "DEMO-HX-101",
+      "service": "Training loop trim cooler",
+      "area_ft2": 240.0,
+      "clean_u": 95.0,
+      "dirty_u": 58.0,
+      "correction_factor": 1.0,
+      "flow_scale_to_lb_per_hr": 1.0,
+      "duty_method": "auto",
+      "tags": {
+        "hot_flow": {
+          "tag": "DEMO-HX-101-FI-HOT",
+          "server": "LENZ-DEMO",
+          "map": "IP_ANALOGMAP"
+        },
+        "hot_temp_in": {
+          "tag": "DEMO-HX-101-TI-HOT-IN",
+          "server": "LENZ-DEMO",
+          "map": "IP_ANALOGMAP"
+        },
+        "hot_temp_out": {
+          "tag": "DEMO-HX-101-TI-HOT-OUT",
+          "server": "LENZ-DEMO",
+          "map": "IP_ANALOGMAP"
+        },
+        "cold_flow": {
+          "tag": "DEMO-HX-101-FI-COLD",
+          "server": "LENZ-DEMO",
+          "map": "IP_ANALOGMAP"
+        },
+        "cold_temp_in": {
+          "tag": "DEMO-HX-101-TI-COLD-IN",
+          "server": "LENZ-DEMO",
+          "map": "IP_ANALOGMAP"
+        },
+        "cold_temp_out": {
+          "tag": "DEMO-HX-101-TI-COLD-OUT",
+          "server": "LENZ-DEMO",
+          "map": "IP_ANALOGMAP"
+        }
+      },
+      "hot": {
+        "cp": {
+          "mode": "fixed",
+          "value": 1.0
+        },
+        "flow": {
+          "unit": "lb_per_hr"
+        }
+      },
+      "cold": {
+        "cp": {
+          "mode": "fixed",
+          "value": 1.0
+        },
+        "flow": {
+          "unit": "lb_per_hr"
+        }
+      },
+      "normalization": {
+        "enabled": false,
+        "exponent": 0.8
+      },
+      "source": {
+        "format": "lenz-fictional-fixture"
+      },
+      "spec_mtd_correction": {
+        "enabled": false,
+        "spec_mtd_f": null
+      }
+    },
+    {
+      "id": "DEMO-HX-202",
+      "service": "Training loop heat recovery",
+      "area_ft2": 195.0,
+      "clean_u": 80.0,
+      "dirty_u": 49.0,
+      "correction_factor": 1.0,
+      "flow_scale_to_lb_per_hr": 1.0,
+      "duty_method": "auto",
+      "tags": {
+        "hot_temp_in": {
+          "tag": "DEMO-HX-202-TI-HOT-IN",
+          "server": "LENZ-DEMO",
+          "map": "IP_ANALOGMAP"
+        },
+        "hot_temp_out": {
+          "tag": "DEMO-HX-202-TI-HOT-OUT",
+          "server": "LENZ-DEMO",
+          "map": "IP_ANALOGMAP"
+        },
+        "cold_flow": {
+          "tag": "DEMO-HX-202-FI-COLD",
+          "server": "LENZ-DEMO",
+          "map": "IP_ANALOGMAP"
+        },
+        "cold_temp_in": {
+          "tag": "DEMO-HX-202-TI-COLD-IN",
+          "server": "LENZ-DEMO",
+          "map": "IP_ANALOGMAP"
+        },
+        "cold_temp_out": {
+          "tag": "DEMO-HX-202-TI-COLD-OUT",
+          "server": "LENZ-DEMO",
+          "map": "IP_ANALOGMAP"
+        }
+      },
+      "hot": {
+        "cp": {
+          "mode": "fixed",
+          "value": 1.0
+        },
+        "flow": {
+          "unit": "lb_per_hr"
+        }
+      },
+      "cold": {
+        "cp": {
+          "mode": "fixed",
+          "value": 1.0
+        },
+        "flow": {
+          "unit": "lb_per_hr"
+        }
+      },
+      "normalization": {
+        "enabled": false,
+        "exponent": 0.8
+      },
+      "source": {
+        "format": "lenz-fictional-fixture"
+      },
+      "spec_mtd_correction": {
+        "enabled": false,
+        "spec_mtd_f": null
+      }
+    },
+    {
+      "id": "DEMO-HX-303",
+      "service": "Training loop utility cooler",
+      "area_ft2": 310.0,
+      "clean_u": 104.0,
+      "dirty_u": 60.0,
+      "correction_factor": 1.0,
+      "flow_scale_to_lb_per_hr": 1.0,
+      "duty_method": "auto",
+      "tags": {
+        "hot_flow": {
+          "tag": "DEMO-HX-303-FI-HOT",
+          "server": "LENZ-DEMO",
+          "map": "IP_ANALOGMAP"
+        },
+        "hot_temp_in": {
+          "tag": "DEMO-HX-303-TI-HOT-IN",
+          "server": "LENZ-DEMO",
+          "map": "IP_ANALOGMAP"
+        },
+        "hot_temp_out": {
+          "tag": "DEMO-HX-303-TI-HOT-OUT",
+          "server": "LENZ-DEMO",
+          "map": "IP_ANALOGMAP"
+        },
+        "cold_temp_in": {
+          "tag": "DEMO-HX-303-TI-COLD-IN",
+          "server": "LENZ-DEMO",
+          "map": "IP_ANALOGMAP"
+        },
+        "cold_temp_out": {
+          "tag": "DEMO-HX-303-TI-COLD-OUT",
+          "server": "LENZ-DEMO",
+          "map": "IP_ANALOGMAP"
+        }
+      },
+      "hot": {
+        "cp": {
+          "mode": "fixed",
+          "value": 1.0
+        },
+        "flow": {
+          "unit": "lb_per_hr"
+        }
+      },
+      "cold": {
+        "cp": {
+          "mode": "fixed",
+          "value": 1.0
+        },
+        "flow": {
+          "unit": "lb_per_hr"
+        }
+      },
+      "normalization": {
+        "enabled": false,
+        "exponent": 0.8
+      },
+      "source": {
+        "format": "lenz-fictional-fixture"
+      },
+      "spec_mtd_correction": {
+        "enabled": false,
+        "spec_mtd_f": null
+      }
+    },
+    {
+      "id": "DEMO-HX-505",
+      "service": "Training loop water-to-water cooler",
+      "area_ft2": 280.0,
+      "clean_u": 110.0,
+      "dirty_u": 69.0,
+      "correction_factor": 1.0,
+      "flow_scale_to_lb_per_hr": 1.0,
+      "duty_method": "auto",
+      "tags": {
+        "hot_flow": {
+          "tag": "DEMO-HX-505-FI-HOT",
+          "server": "LENZ-DEMO",
+          "map": "IP_ANALOGMAP"
+        },
+        "hot_temp_in": {
+          "tag": "DEMO-HX-505-TI-HOT-IN",
+          "server": "LENZ-DEMO",
+          "map": "IP_ANALOGMAP"
+        },
+        "hot_temp_out": {
+          "tag": "DEMO-HX-505-TI-HOT-OUT",
+          "server": "LENZ-DEMO",
+          "map": "IP_ANALOGMAP"
+        },
+        "cold_flow": {
+          "tag": "DEMO-HX-505-FI-COLD",
+          "server": "LENZ-DEMO",
+          "map": "IP_ANALOGMAP"
+        },
+        "cold_temp_in": {
+          "tag": "DEMO-HX-505-TI-COLD-IN",
+          "server": "LENZ-DEMO",
+          "map": "IP_ANALOGMAP"
+        },
+        "cold_temp_out": {
+          "tag": "DEMO-HX-505-TI-COLD-OUT",
+          "server": "LENZ-DEMO",
+          "map": "IP_ANALOGMAP"
+        }
+      },
+      "hot": {
+        "cp": {
+          "mode": "fixed",
+          "value": 1.0
+        },
+        "flow": {
+          "unit": "lb_per_hr"
+        }
+      },
+      "cold": {
+        "cp": {
+          "mode": "fixed",
+          "value": 1.0
+        },
+        "flow": {
+          "unit": "gpm",
+          "density_lb_per_gal": 8.3
+        }
+      },
+      "normalization": {
+        "enabled": false,
+        "exponent": 0.8
+      },
+      "source": {
+        "format": "lenz-fictional-fixture"
+      },
+      "spec_mtd_correction": {
+        "enabled": false,
+        "spec_mtd_f": null
+      }
+    }
+  ]
+}

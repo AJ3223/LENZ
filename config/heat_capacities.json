@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Training loop water",
+    "value": 1.0,
+    "units": "Btu/lbm-°F",
+    "note": "Approximate value for the fictional LENZ demo"
+  },
+  {
+    "name": "Illustrative glycol solution",
+    "value": 0.86,
+    "units": "Btu/lbm-°F",
+    "note": "Approximate value for the fictional LENZ demo"
+  },
+  {
+    "name": "Illustrative glycerine solution",
+    "value": 0.72,
+    "units": "Btu/lbm-°F",
+    "note": "Approximate value for the fictional LENZ demo"
+  }
+]

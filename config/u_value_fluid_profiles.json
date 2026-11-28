@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "profiles": [
+    {
+      "id": "glycerine_water_demo",
+      "name": "Glycerine / water (illustrative)",
+      "type": "glycerine_water_mixture",
+      "temperature_units": "degF",
+      "cp_units": "Btu/lbm-degF",
+      "mixing_rule": "mass_weighted",
+      "water_cp": 1.0,
+      "pure_glycerine_cp": [
+        [
+          100.0,
+          0.63
+        ],
+        [
+          200.0,
+          0.7
+        ],
+        [
+          300.0,
+          0.76
+        ],
+        [
+          400.0,
+          0.83
+        ]
+      ],
+      "out_of_range": "clamp",
+      "source": {
+        "note": "Illustrative points for testing interpolation. Use a verified property model for engineering work."
+      }
+    }
+  ]
+}

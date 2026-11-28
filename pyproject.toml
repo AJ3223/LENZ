@@ -1,0 +1,30 @@
+[project]
+name = "lenz"
+version = "0.1.0"
+description = "Local historian evidence and heat-exchanger event-study toolkit"
+requires-python = ">=3.10"
+dependencies = [
+  "duckdb>=1.4,<2",
+  "numpy>=2,<3",
+  "openpyxl>=3.1,<4",
+  "python-dateutil>=2.9,<3",
+  "xlrd>=2,<3",
+  "tkinterdnd2>=0.4.3,<1",
+  "matplotlib>=3.9,<4",
+  "tzdata>=2025.2",
+]
+
+[project.scripts]
+lenz = "lenz.launcher:main"
+lenz-u-value = "lenz.u_value.app:main"
+lenz-synthetic-data = "lenz.synthetic_data:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
