@@ -4,7 +4,13 @@ LENZ is a local desktop workbench for exploring process trends, calculating heat
 
 I originally built LENZ for Aspen IP.21 as a heat-exchanger performance visualizer. It also supports data imports and custom equations. I hope you enjoy using it.
 
-I plan to share screenshots in `ProcessLens_Public` showing how ProcessLens brings historian, lab (LIMS), and maintenance (CMMS) data together.
+The [ProcessLens screenshot showcase](https://github.com/AJ3223/ProcessLens_Public) follows a fictional shutdown case using historian, lab, maintenance, and inspection evidence.
+
+## Synthetic demo
+
+![LENZ report chart for the fictional DEMO-HX-404 exchanger](docs/lenz-wash-recovery.png)
+
+The chart compares pre-wash temperature change with next-cycle recovery for the fictional DEMO-HX-404 exchanger. Each point is a wash recovery observation from LENZ’s generated demo data. The dashed line marks the 19 °F cleaning candidate in this illustrative study.
 
 ## Run from a local checkout
 
