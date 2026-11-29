@@ -86,4 +86,4 @@ python -m pip install pytest
 python -m pytest -q
 ```
 
-Some tests create Tk windows and require a graphical session. A distribution license is pending.
+Some tests create Tk windows and require a graphical session.
