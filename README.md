@@ -4,6 +4,8 @@ LENZ is a local desktop workbench for exploring process trends, calculating heat
 
 I originally built LENZ for Aspen IP.21 as a heat-exchanger performance visualizer. It also supports data imports and custom equations. I hope you enjoy using it.
 
+I plan to share screenshots in `ProcessLens_Public` showing how ProcessLens brings historian, lab (LIMS), and maintenance (CMMS) data together.
+
 ## Run from a local checkout
 
 On Windows, run `setup_lenz.bat`, then `run_lenz.bat` or the LENZ desktop shortcut. On macOS or Linux, use a Python installation with Tk support.
