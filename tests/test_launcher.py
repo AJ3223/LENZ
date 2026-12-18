@@ -17,7 +17,7 @@ class LauncherWarmupTests(unittest.TestCase):
 
     def test_quick_start_opens_in_the_browser(self) -> None:
         launcher = LENZLauncher.__new__(LENZLauncher)
-        guide = Path(__file__).resolve().parents[1] / "START_HERE.html"
+        guide = Path(__file__).resolve().parents[1] / "docs" / "START_HERE.html"
         with patch("lenz.launcher.webbrowser.open") as open_url:
             launcher._open_guide()
         open_url.assert_called_once_with(guide.as_uri())

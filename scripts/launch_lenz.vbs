@@ -23,6 +23,9 @@ End If
 
 Set processEnvironment = shell.Environment("Process")
 processEnvironment("PYTHONPATH") = fileSystem.BuildPath(projectDirectory, "src")
+If Len(processEnvironment("MPLCONFIGDIR")) = 0 Then
+    processEnvironment("MPLCONFIGDIR") = fileSystem.BuildPath(projectDirectory, ".tmp\matplotlib")
+End If
 shell.CurrentDirectory = projectDirectory
 
 preflightCommand = """" & localPythonConsole & """ -m lenz.preflight"

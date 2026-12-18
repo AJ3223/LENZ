@@ -15,22 +15,16 @@ if not errorlevel 1 (
   python -m venv "%PROJECT_DIR%.venv"
 )
 if errorlevel 1 goto :failed
-"%PROJECT_DIR%.venv\Scripts\python.exe" -m pip install --disable-pip-version-check --upgrade pip
+"%PROJECT_DIR%.venv\Scripts\python.exe" -m pip install --disable-pip-version-check --cache-dir "%PROJECT_DIR%.tmp\pip-cache" -e "%PROJECT_DIR%."
 if errorlevel 1 goto :failed
-"%PROJECT_DIR%.venv\Scripts\python.exe" -m pip install --disable-pip-version-check -r "%PROJECT_DIR%requirements.txt"
+"%PROJECT_DIR%.venv\Scripts\python.exe" -m pip --disable-pip-version-check check
 if errorlevel 1 goto :failed
-"%PROJECT_DIR%.venv\Scripts\python.exe" -m pip check
-if errorlevel 1 goto :failed
-set "PYTHONPATH=%PROJECT_DIR%src"
-"%PROJECT_DIR%.venv\Scripts\python.exe" -m lenz.preflight
-if errorlevel 1 goto :failed
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%PROJECT_DIR%scripts\create_desktop_shortcut.ps1" -ProjectDirectory "%PROJECT_PATH%"
-if errorlevel 1 echo Warning: setup succeeded, but the desktop shortcut could not be created.
+powershell.exe -NoProfile -File "%PROJECT_DIR%scripts\create_desktop_shortcut.ps1" -ProjectDirectory "%PROJECT_PATH%"
+if errorlevel 1 echo The desktop shortcut could not be created. Use run_lenz.bat to open LENZ again.
 echo.
-echo LENZ setup is complete.
-echo Open LENZ from the new desktop shortcut or run run_lenz.bat.
-pause
-exit /b 0
+echo Opening the fictional LENZ demo.
+call "%PROJECT_DIR%run_lenz.bat" --demo
+exit /b %errorlevel%
 
 :failed
 echo.

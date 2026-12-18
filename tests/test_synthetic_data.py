@@ -184,18 +184,16 @@ class SyntheticSnapshotTests(unittest.TestCase):
         self.assertEqual(source.path, ROOT / "data" / "synthetic_ip21.duckdb")
         self.assertIn("synthetic", source.label)
 
-    def test_windows_synthetic_wrappers_use_local_lenz_entry_points(self) -> None:
-        launcher = (ROOT / "run_lenz_synthetic.bat").read_text(encoding="utf-8")
-        generator = (ROOT / "generate_synthetic_data.bat").read_text(encoding="utf-8")
-        event_launcher = (ROOT / "run_event_study_synthetic.bat").read_text(encoding="utf-8")
-        pyproject = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
+    def test_windows_setup_opens_demo_even_with_an_existing_source_selection(self) -> None:
+        setup = (ROOT / "setup_lenz.bat").read_text(encoding="utf-8")
+        launcher = (ROOT / "run_lenz.bat").read_text(encoding="utf-8")
 
-        self.assertIn("LENZ_USE_SYNTHETIC_DATA=1", launcher)
-        self.assertIn("run_lenz.bat", launcher)
-        self.assertIn("lenz.synthetic_data --force", generator)
-        self.assertIn("LENZ_USE_SYNTHETIC_DATA=1", event_launcher)
-        self.assertIn("run_event_study.bat", event_launcher)
-        self.assertIn('lenz = "lenz.launcher:main"', pyproject)
+        self.assertIn('call "%PROJECT_DIR%run_lenz.bat" --demo', setup)
+        demo_block = launcher.split('if /i "%~1"=="--demo" (', 1)[1].split(")", 1)[0]
+        self.assertIn(f'set "{SYNTHETIC_TEST_MODE_ENV}=1"', demo_block)
+        self.assertIn(f'set "{SNAPSHOT_DB_PATH_ENV}="', demo_block)
+        self.assertIn(f'set "{SNAPSHOT_MODE_ENV}="', demo_block)
+        self.assertIn('set "LENZ_USE_LIVE_IP21="', demo_block)
 
     def test_explicit_snapshot_never_triggers_demo_generation(self) -> None:
         with patch.dict("os.environ", {SNAPSHOT_MODE_ENV: "1", SNAPSHOT_DB_PATH_ENV: "test.duckdb"}):

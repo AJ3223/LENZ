@@ -6,25 +6,46 @@ I originally built LENZ for Aspen IP.21 as a heat-exchanger performance visualiz
 
 The [ProcessLens screenshot showcase](https://github.com/AJ3223/ProcessLens_Public) follows a fictional shutdown case using historian, lab, maintenance, and inspection evidence.
 
-## Synthetic demo
+## Run the demo
 
-![LENZ report chart for the fictional DEMO-HX-404 exchanger](docs/lenz-wash-recovery.png)
+### Windows
 
-The chart compares pre-wash temperature change with next-cycle recovery for the fictional DEMO-HX-404 exchanger. Each point is a wash recovery observation from LENZ’s generated demo data. The dashed line marks the 19 °F cleaning candidate in this illustrative study.
+1. Install [Python 3.10 or newer](https://www.python.org/downloads/) if needed.
+2. On GitHub, select **Code → Download ZIP** and extract it.
+3. Double-click [`setup_lenz.bat`](setup_lenz.bat). It installs dependencies and opens the fictional demo.
 
-## Run from a local checkout
+On later runs, double-click [`run_lenz.bat`](run_lenz.bat) or use the LENZ desktop shortcut if setup created one.
 
-On Windows, run `setup_lenz.bat`, then `run_lenz.bat` or the LENZ desktop shortcut. On macOS or Linux, use a Python installation with Tk support.
+Setup uses pip to download dependencies listed in [`pyproject.toml`](pyproject.toml) into `.venv/` inside the extracted folder. It runs as your current user and attempts to add a desktop shortcut. The demo generates fictional data locally and needs no historian, plant data, or credentials.
+
+### macOS and Linux
+
+Use a Python 3.10+ installation with Tk support. From the extracted folder or a checkout, run:
 
 ```sh
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install -e .
+export MPLCONFIGDIR="${MPLCONFIGDIR:-$PWD/.tmp/matplotlib}"
+python -m pip install --cache-dir "$PWD/.tmp/pip-cache" -e .
 python -m lenz.preflight
 python -m lenz
 ```
 
-The first launch generates 14 days of minute-level data, a saved trend session, and a wash study. Use [Quick start](START_HERE.html) for the three demo workflows.
+## Uninstall LENZ
+
+1. Close all LENZ windows. Copy any saved sessions, historian settings, workbooks, or exports you want to keep out of the LENZ folder.
+2. Delete the extracted LENZ folder. It contains the app, its Python environment, generated demo data, default saved settings, and setup and plotting caches.
+3. On Windows, delete the **LENZ** desktop shortcut if it points to the folder you removed.
+
+You can keep Python installed for other apps. If you configured LENZ to use files or settings outside the folder, those remain where you put them.
+
+## Synthetic demo
+
+The first launch generates 14 days of minute-level data, a saved trend session, and a wash study. Use **Open quick start** in LENZ for the three demo workflows.
+
+![LENZ report chart for the fictional DEMO-HX-404 exchanger](docs/lenz-wash-recovery.png)
+
+The chart compares pre-wash temperature change with next-cycle recovery for the fictional DEMO-HX-404 exchanger. Each point is a wash recovery observation from LENZ’s generated demo data. The dashed line marks the 19 °F cleaning candidate in this illustrative study.
 
 | Fictional equipment | What to try |
 | --- | --- |
@@ -41,6 +62,8 @@ The [catalog](config/u_value_equipment.seed.json), [property inputs](config/heat
 Regenerate the demo with `python -m lenz.synthetic_data --force`. The generated database is in `data/` and saved analysis settings are in `.lenz/`. Both locations are excluded from Git.
 
 To use a compatible local DuckDB file, set `LENZ_USE_SNAPSHOT=1` and `LENZ_SNAPSHOT_DB` to its path before launching. The optional read-only Aspen IP.21 connector requires Windows, the appropriate local client and driver, a populated local `config/ip21.env`, and `LENZ_USE_LIVE_IP21=1`. See the [placeholder settings](config/ip21.env.example). Local connection settings are excluded from Git.
+
+To return to the demo from Windows Command Prompt, run `run_lenz.bat --demo` in the LENZ folder. On macOS or Linux, run `LENZ_USE_SYNTHETIC_DATA=1 LENZ_SNAPSHOT_DB= python -m lenz` in the activated environment. These commands select the fictional source for that launch.
 
 ## Agent prompt for historian setup
 

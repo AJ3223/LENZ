@@ -5,11 +5,10 @@ import subprocess
 import sys
 import threading
 import webbrowser
-from pathlib import Path
 import tkinter as tk
 from tkinter import messagebox, ttk
 
-from .config import SOURCES
+from .config import PROJECT_ROOT, SOURCES
 from .ui_layout import (
     ScrollablePage,
     apply_lenz_windows_identity,
@@ -19,8 +18,7 @@ from .ui_layout import (
 )
 
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
-QUICK_START_PATH = PROJECT_ROOT / "START_HERE.html"
+QUICK_START_PATH = PROJECT_ROOT / "docs" / "START_HERE.html"
 
 
 class LENZLauncher(tk.Tk):
@@ -215,9 +213,10 @@ class LENZLauncher(tk.Tk):
         else:
             messagebox.showwarning(
                 "LENZ",
-                "START_HERE.html was not found.",
+                "docs/START_HERE.html was not found.",
                 parent=self,
             )
+
 
 def main() -> None:
     from .synthetic_data import ensure_default_demo

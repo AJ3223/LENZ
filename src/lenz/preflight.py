@@ -20,12 +20,11 @@ REQUIRED_MODULES = (
 )
 
 REQUIRED_PROJECT_FILES = (
-    Path("requirements.txt"),
     Path("config") / "heat_capacities.json",
     Path("config") / "heat_exchanger_areas.json",
     Path("config") / "u_value_equipment.seed.json",
     Path("config") / "u_value_fluid_profiles.json",
-    Path("START_HERE.html"),
+    Path("docs") / "START_HERE.html",
 )
 
 JSON_PROJECT_FILES = (
